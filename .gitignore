@@ -1,0 +1,32 @@
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Persistent data
+storage/
+faiss_db/
+faiss_index/
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.pdf
+
+# Frontend
+node_modules/
+dist/
+
+# Legacy development files
+agentic_chatbot_tool.py
+app_thread.py
+nexusai_app.py
+*.ipynb
