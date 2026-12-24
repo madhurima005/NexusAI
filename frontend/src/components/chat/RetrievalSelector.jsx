@@ -23,15 +23,21 @@ const strategies = [
   },
 ];
 
+const enableReranker =
+  import.meta.env.VITE_ENABLE_RERANKER !== "false";
+
+const availableStrategies = strategies.filter(
+  (strategy) =>
+    strategy.value !== "reranked" || enableReranker
+);
+
 export default function RetrievalSelector({
   value,
   onChange,
   disabled,
 }) {
   return (
-    <div className="relative flex items-center gap-2
-      text-muted">
-
+    <div className="relative flex items-center gap-2 text-muted">
       <Layers3 size={15} />
 
       <select
@@ -43,7 +49,7 @@ export default function RetrievalSelector({
           text-xs outline-none cursor-pointer
           pr-5 py-2 disabled:opacity-50"
       >
-        {strategies.map((strategy) => (
+        {availableStrategies.map((strategy) => (
           <option
             key={strategy.value}
             value={strategy.value}
@@ -57,7 +63,6 @@ export default function RetrievalSelector({
         size={13}
         className="absolute right-0 pointer-events-none"
       />
-
     </div>
   );
 }
