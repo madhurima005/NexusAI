@@ -12,7 +12,7 @@ venv/
 .env.*
 !.env.example
 
-storage/
+/storage/
 faiss_db/
 **/*.db
 **/*.sqlite
