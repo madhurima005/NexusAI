@@ -47,5 +47,6 @@ tiktoken==0.14.0
 
 # Observability
 langsmith==0.14.17
-langgraph-checkpoint-postgres psycopg-pool
- boto3
+langgraph-checkpoint-postgres
+psycopg-pool
+boto3
